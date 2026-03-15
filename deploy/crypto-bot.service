@@ -1,0 +1,17 @@
+[Unit]
+Description=Crypto Scalping Trading Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/.openclaw/workspace/crypto-scalping-bot
+Environment="PATH=/usr/bin:/usr/local/bin"
+ExecStart=/usr/bin/python3 main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/root/.openclaw/workspace/crypto-scalping-bot/logs/bot.log
+StandardError=append:/root/.openclaw/workspace/crypto-scalping-bot/logs/bot-error.log
+
+[Install]
+WantedBy=multi-user.target

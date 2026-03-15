@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  crypto-bot:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+      - ./state.json:/app/state.json
+      - ./journal:/app/journal
+    env_file:
+      - config/secrets.env
